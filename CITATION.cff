@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the research draft in preferred-citation when discussing its results. Cite this repository separately when reusing the accompanying software."
+type: software
+title: "Reproduction code for The price of one bit in unbiased sum-quota sampling"
+version: "2.2"
+license: MIT
+repository-code: "https://github.com/catgpp/one-bit-sampling"
+authors:
+  - family-names: "Ba"
+    given-names: "Xianran"
+    orcid: "https://orcid.org/0009-0003-0673-9519"
+    affiliation: "Zhejiang University of Technology"
+keywords:
+  - "sum-quota sampling"
+  - "design unbiasedness"
+  - "finite populations"
+  - "communication constraints"
+  - "vector quantization"
+preferred-citation:
+  type: unpublished
+  title: "The price of one bit in unbiased sum-quota sampling"
+  authors:
+    - family-names: "Ba"
+      given-names: "Xianran"
+      orcid: "https://orcid.org/0009-0003-0673-9519"
+      affiliation: "Zhejiang University of Technology"
+  year: 2026
+  version: "2.2"
+license: MIT
+repository-code: "https://github.com/catgpp/one-bit-sampling"
+  notes: "AI-assisted research draft, version 2.2, dated 25 December 2026. No external peer review."

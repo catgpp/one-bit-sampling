@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The price of one bit · 少传一位的代价</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f40;--teal:#006e61;--rust:#a83f1a;--gray:#486073;--line:#cddad9;--paper:#fbfaf6}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:28px clamp(15px,4vw,45px) 36px}
+header,footer,.tools,.values,.control{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:13px;font-weight:600;color:var(--gray)}
+header{border-bottom:1px solid var(--ink);padding-bottom:14px}
+#kicker{letter-spacing:1.5px}
+button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 14px;cursor:pointer;background:white}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--teal)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d59136;outline-offset:3px}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.18;margin:24px 0 12px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em}
+h2{font-size:clamp(23px,3vw,31px)}
+p{margin:8px 0 16px;color:var(--gray);max-width:84ch}
+a{color:var(--teal)}
+.tools{margin:22px 0 14px;font-weight:600}
+#options{display:flex;gap:6px}
+#options button{min-width:44px}
+.record{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;padding:22px;background:#e3f0eb;border-radius:12px}
+.label{font-size:14px;font-weight:600;color:#325257}
+#costs{display:flex;gap:8px;margin:10px 0 0}
+#costs span{display:grid;place-items:center;width:44px;height:50px;background:#fff;border-radius:6px;font:600 25px Georgia,serif;border-bottom:3px solid #81b4a8;color:var(--teal)}
+.large{font:normal 32px/1.2 Georgia,serif;margin-top:12px}
+#why{grid-column:1/-1;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:13px 0 8px;text-align:center}
+td,th{border-bottom:1px solid var(--line);padding:8px 4px}
+th{color:var(--gray);font-size:14px;line-height:1.3}
+td:first-child,th:first-child{text-align:left;padding-left:12px}
+tr.on{background:#e3f0eb;font-weight:650}
+tr.on td:first-child{border-left:3px solid var(--teal);padding-left:9px}
+td:last-child,.one{color:var(--rust)}
+td:nth-child(2),.two{color:var(--teal)}
+tfoot{font-weight:600}
+.note{font-size:14px}
+section{border-top:1px solid var(--ink);margin:28px 0 24px}
+.control{font-weight:600;margin:18px 0}
+input{flex:1;min-width:120px;accent-color:var(--teal);cursor:pointer}
+output{min-width:52px;text-align:right;font-size:20px}
+.values{gap:12px 26px;align-items:flex-start}
+.values>div{flex:1 1 180px}
+.bars{margin:18px 0}
+.bar{display:grid;grid-template-columns:110px 1fr 104px;gap:14px;align-items:center;font-size:15px;margin:8px 0;font-weight:600}
+.track{background:#e1e7e6;height:14px;border-radius:3px}
+.track i{height:100%;display:block;border-radius:3px;background:currentColor}
+.bar span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:520px){main{padding-top:18px}body{font-size:15px}.record{grid-template-columns:1fr;gap:12px;padding:16px}.bar{grid-template-columns:65px 1fr 78px;gap:6px;font-size:13px}.large{font-size:26px}.values>div{flex:1 1 130px}td,th{font-size:13px}.tools{gap:7px}#options{flex:1}#options button{flex:1}#kicker{font-size:11px;letter-spacing:.4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span id="kicker">SUM-QUOTA SAMPLING · v2.2</span><button id="lang" type="button">中文</button></header>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="tools"><span id="question"></span><div role="group" aria-labelledby="question" id="options">
+<button type="button">A</button><button type="button">B</button><button type="button">C</button><button type="button">D</button>
+</div></div>
+<div class="record" aria-live="polite">
+<div><div class="label" id="record"></div><div id="costs"></div></div>
+<div><div class="label" id="output"></div><div id="pair" class="large"></div></div>
+<div id="why"></div>
+</div>
+<table>
+<thead><tr><th id="last" scope="col"></th><th id="literal" scope="col"></th><th id="limited" scope="col"></th></tr></thead>
+<tbody id="body"></tbody>
+<tfoot><tr><td id="mean"></td><td>3/4</td><td>3/4</td></tr><tr><td id="variance"></td><td>3/16</td><td>11/16</td></tr></tfoot>
+</table>
+<p id="example" class="note"></p>
+<section>
+<h2 id="family"></h2>
+<p id="scope"></p>
+<label class="control"><span id="population"></span><input id="size" type="range" min="4" max="1002" value="4" step="1"><output id="m" for="size"></output></label>
+<div class="bars">
+<div class="bar one"><span id="one"></span><div class="track"><i style="width:100%"></i></div><span id="risk2"></span></div>
+<div class="bar two"><span id="two"></span><div class="track"><i id="width"></i></div><span id="risk4"></span></div>
+</div>
+<div class="values" aria-live="polite"><div><div class="label" id="rel"></div><div class="large" id="pct"></div></div><div><div class="label" id="abs"></div><div class="large" id="delta"></div></div></div>
+<p id="limit" class="note"></p>
+</section>
+<footer><span id="status"></span><a href="output/pdf/paper.pdf" id="pdf"></a></footer>
+<noscript>Enable JavaScript for this offline demonstration. 离线演示需要启用 JavaScript。</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const labels={
+title:["What does one bit cost?","少传一位，代价多大？"],
+intro:["Four checks cost 3, 3, 3 and 4 for A, B, C and D. All are hits. Check in random order, keeping the item that takes the sum strictly above 9. We care about A and B. The receiver sees costs without names.","A、B、C、D 四人的检查费用依次是 3、3、3、4，全部命中。随机排列，累计费用严格超过 9 时停下，保留刚检查的人。我们关心 A 和 B，接收者只看到没有姓名的费用。"],
+question:["Who comes last?","谁排在最后？"],record:["Costs the receiver sees","接收者看到的费用"],output:["Literal → one-bit report","直报 → 一位方案"],
+last:["Last · probability 1/4","末位 · 各占 1/4"],literal:["Literal (A, B)","直报 (A, B)"],limited:["One bit (A, B)","一位 (A, B)"],
+mean:["Mean per coordinate","各坐标均值"],variance:["Variance per coordinate","各坐标方差"],
+example:["One bit selects one of two reports for each cost record. The requirement of unbiasedness across all allowed populations forces both of the first two rows to report (0, 0). The complete sample compensates. A single report may exceed one.","对同一份费用记录，一位消息只能区分两种报告。要求对所有允许的总体都无偏，才迫使前两行都报零向量。抽全时补回来，单次报告可以超过 1。"],
+family:["Across the full model","放回整个抽样模型"],
+scope:["Now optimize both tables. Each bar gives the minimum sum of the two variances averaged equally over active populations in the paper. One bit permits two symbols and two bits permit four. Bars are rescaled together at each size.","这里两边都取最优。每条横线表示论文中活跃总体等权平均后的最小方差之和。一位允许 2 种消息，两位允许 4 种。每次改变规模，两条横线一起重新缩放。"],
+population:["Population size M","总体规模 M"],one:["One bit","一位"],two:["Two bits","两位"],rel:["Increase relative to two bits","相对两位的风险增幅"],abs:["Absolute increase","风险绝对增量"],
+limit:["As M grows, the relative increase approaches 2/13 (about 15.38%) from above. The absolute increase tends to zero. These limits depend on the specified model and equal weights.","当 M 增大，相对增幅从上方逼近 2/13（约 15.38%），绝对增量趋于零。两个结论都针对本文的特定模型与等权情形。"],
+status:["Research draft · AI-assisted · No peer review","AI 辅助研究稿 · 未经同行评审"],pdf:["Read the paper ↗","阅读论文 ↗"]};
+let zh=navigator.language.toLowerCase().startsWith("zh"), last=0;
+const names=["A","B","C","D"], buttons=Array.from($("options").querySelectorAll("button"));
+const reports=["(0, 1)","(1, 0)","(1, 1)","(1, 1)"], forced=["(0, 0)","(0, 0)","(1, 1)","(2, 2)"];
+function pick(i){
+  last=i;
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  $("costs").innerHTML=(i===3?[3,3,3,4]:[3,3,4]).map(x=>"<span>"+x+"</span>").join("");
+  $("pair").textContent=reports[i]+" → "+forced[i];
+  $("why").textContent=i===3?(zh?"前三人恰好花了 9，还得检查 D。四人都在，因此可以补偿。":"The first three cost exactly 9. D must be checked too. This complete sample permits compensation."):(zh?"前三人合计 10，检查到此为止。"+names[i]+" 缺席。A、B、C 中无论谁排最后，费用记录都一样。":"The first three cost 10, so sampling stops. "+names[i]+" is missing. The costs look identical whenever A, B or C is last.");
+  $("body").innerHTML=names.map((s,j)=>'<tr class="'+(j===i?'on':'')+'"><td>'+s+'</td><td>'+reports[j]+'</td><td>'+forced[j]+'</td></tr>').join("");
+}
+function risk(){
+  const m=Number($("size").value),r=m-2,p=1+1/(r+1),q=1+1/(r-1),x=2*p+2*q,y=2*p+q;
+  const base=(11*r+10)*(r+1)/m-4*r/x-4*r/y-4/(p+2*(1+1/r));
+  const diff=r*((x-2)**2/x+(y-2)**2/y),norm=m*(8*r+8);
+  $("m").textContent=m;
+  $("risk2").textContent=((base+diff)/norm).toFixed(6);
+  $("risk4").textContent=(base/norm).toFixed(6);
+  $("width").style.width=(100*base/(base+diff))+"%";
+  $("pct").textContent=(100*diff/base).toFixed(3)+"%";
+  $("delta").textContent=(diff/norm).toFixed(7);
+}
+function render(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  $("lang").textContent=zh?"English":"中文";
+  for(const [id,t] of Object.entries(labels)) $(id).textContent=t[Number(zh)];
+  pick(last);risk();
+}
+buttons.forEach((b,i)=>b.addEventListener("click",()=>pick(i)));
+$("size").addEventListener("input",risk);
+$("lang").addEventListener("click",()=>{zh=!zh;render()});
+render();
+</script>
+</body></html>
