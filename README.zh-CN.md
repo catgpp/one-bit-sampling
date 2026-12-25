@@ -2,6 +2,8 @@
 
 **巴贤燃（Xianran Ba）** · 浙江工业大学（Zhejiang University of Technology），中国杭州 · [ORCID 0009-0003-0673-9519](https://orcid.org/0009-0003-0673-9519)
 
+[Zenodo · 10.5281/zenodo.25631611](https://doi.org/10.5281/zenodo.25631611) · [Hexagon · 2612.07795v1](https://hexagonmath.org/2612.07795v1) · [在线演示](https://catgpp.github.io/one-bit-sampling/demo.html)
+
 [英文稿](output/pdf/paper.pdf) · [英文导读](README.md) · [离线演示](demo.html) · [复现说明](REPRODUCE.md) · [BibTeX](CITATION.bib) · [引用信息](CITATION.cff) · [使用说明](RIGHTS.md)
 
 v2.2 研究稿 · 2026 年 12 月 25 日 · AI 深度参与 · 尚未经外部同行评审

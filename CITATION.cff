@@ -26,6 +26,6 @@ preferred-citation:
       affiliation: "Zhejiang University of Technology"
   year: 2026
   version: "2.2"
-license: MIT
-repository-code: "https://github.com/catgpp/one-bit-sampling"
+  doi: "10.5281/zenodo.25631611"
+  url: "https://doi.org/10.5281/zenodo.25631611"
   notes: "AI-assisted research draft, version 2.2, dated 25 December 2026. No external peer review."

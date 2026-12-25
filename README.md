@@ -6,7 +6,9 @@ Research draft v2.2 · 25 December 2026 · AI-assisted · No external peer revie
 
 *Keywords* · Sum-quota sampling, design unbiasedness, finite populations, communication constraints, vector quantization
 
-[Paper](output/pdf/paper.pdf) · [中文导读](README.zh-CN.md) · [Interactive example](demo.html) · [Reproduction guide](REPRODUCE.md) · [LaTeX](manuscript/paper.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Rights](RIGHTS.md)
+[Zenodo · 10.5281/zenodo.25631611](https://doi.org/10.5281/zenodo.25631611) · [Hexagon · 2612.07795v1](https://hexagonmath.org/2612.07795v1) · [Live demo](https://catgpp.github.io/one-bit-sampling/demo.html)
+
+[Paper (PDF)](output/pdf/paper.pdf) · [中文导读](README.zh-CN.md) · [Offline demo](demo.html) · [Reproduction guide](REPRODUCE.md) · [LaTeX](manuscript/paper.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Rights](RIGHTS.md)
 
 A recipient knows the sampled costs and outcomes, with names removed. A sender knows the labels. How much accuracy is lost when the sender can use only one bit to help estimate two event probabilities?
 
