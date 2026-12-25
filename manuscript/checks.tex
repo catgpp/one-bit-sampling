@@ -1,0 +1,82 @@
+\clearpage
+\section{Reproduction and scope of the checks}\label{sec:repro}
+Run \texttt{python -B -O reproduction/verify.py} with Python 3.10 or
+later. The scripts use standard-library rational arithmetic.
+
+\paragraph{Sampling.}
+\texttt{check\_design.py} draws every ordered sample under the stated
+stopping rule, then consolidates identical records. It uses the observed
+multiplicities to compute the compensation on each full record. It checks
+the output range, consistency across populations that produce the same
+record, unbiasedness in each coordinate, alphabet size and risk. The
+equal-weight checks average over the complete product space.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & Populations & Permutations in total & $|\ActivePops|$ & $R_2$ & $R_3$\\
+\midrule
+2 & 300 & 7,200 & 24 & $29/1170$ & $1529/91000$\\
+3 & 1,500 & 180,000 & 32 & $17803/3525000$ & $72889/19387500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four further axis assignments per size test ties and zeros. For the
+single doubled weight in Appendix~\ref{sec:fixed}, all 25 candidate
+groupings are evaluated against the same draw counts.
+
+\paragraph{Independent reconstruction.}
+\texttt{check\_reduction.py} starts with the reachable records. It uses
+miss completions and completions with no full sample to find which
+proper coordinates can change. It eliminates each full report by the
+mean constraint and compares every coefficient of the resulting variance
+polynomial, including mixed terms, to Section~\ref{sec:model}.
+For $r=2,3$ it uses every permutation. For $r=6$ it groups permutations
+by their last label, giving $1{,}500{,}000$ equally weighted cases across
+all populations.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & Populations & Cost $\le\tau$ & Full certain & Full possible &
+Free coordinates & $|\ActivePops|$\\\midrule
+2 & 300 & 50 & 180 & 292 & 5 & 24\\
+3 & 1,500 & 528 & 1,188 & 1,484 & 7 & 32\\
+6 & 187,500 & 150,924 & 183,276 & 187,372 & 13 & 56\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three count columns are nested. The total cost can exceed the quota
+even when every permutation samples all units. For instance, at $r=2$
+the costs $(3,2,3,3)$ sum to 11, yet deleting any one item leaves at most 9.
+The same script tests one representative of each equality pattern with
+a distinguished zero on both axes at $r=2,3$, taking $z=0,1$ in turn
+(50 and 450 checks). It reconstructs the unrestricted baseline for
+Appendix~\ref{sec:hand} directly from the polynomials.
+
+\paragraph{Pair constraints.}
+\texttt{short\_proof.py} evaluates all 18 deviation bounds in
+Appendix~\ref{sec:hand} at the finite size and in the replication limit.
+\texttt{pair\_certificate.py} solves the forced-pair problems twice, once
+by interval partitions and once by unrestricted set partitions on each
+axis. It checks seven cases, including the small grid, its replication
+limit and designs above both thresholds. It also brackets the roots by
+rational sign tests. The finite checks support the examples. The proofs
+of the bounds uniform in size and the limiting assertions are analytic.
+
+\paragraph{Two designs just above threshold.}
+In Table~\ref{tab:freq} take $\eps=10^{-7}$, multiply the masses by
+$10^{14}$ and use these integers as multiplicities. For $K=5$ use
+$(k,c)=(2.28,.21)$, $h_1=V-1/2000$, $h_2=V-1/4000$ and
+$b'=B_*-1/2000$. For $K=6$ use $(k,c)=(2.20,.46)$ with
+$(h_1,h_2)=(H_0-1/2000,H_0)$ and $(g_1,g_2)=(G_0-1/2000,G_0)$.
+The relative gaps are strict but very small.
+\begin{center}\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$K$ & $r$ & Least-cost shared pair & $(S_K-\rel_K)/\rel_K$\\\midrule
+5 & $200000012100002$ & $B',F$ & $4.082\times10^{-22}$\\
+6 & $400000014600001$ & $A,E$ & $4.322\times10^{-17}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+

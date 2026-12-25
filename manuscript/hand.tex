@@ -1,0 +1,111 @@
+\section{A direct check of the eight-unit example}\label{sec:hand}
+List the labels in the order $00,01,02,10,11,12$. The two coordinates
+of their squared losses in \eqref{eq:quad} have the following levels.
+The last column gives individual masses multiplied by 35.
+\[
+\begin{array}{ccll}
+\text{axis}&\text{level}&\text{ideal}&35\text{ times masses}\\ \hline
+s&0&89/369&738,\ 738,\ 738\\
+s&1&88/123&123,\ 15744,\ 15744\\
+t&0&61/341&682,\ 682\\
+t&1&47/82&82,\ 10496\\
+t&2&173/208&52,\ 6656
+\end{array}
+\]
+Setting both lowest levels to zero and keeping the others costs
+$Z=7232854/1468005$. Consider any table costing at most $Z+\delta$
+above $S_\infty$, with $\delta=1/10$. We will exhibit a full competitor
+within this range.
+
+\paragraph{The available centers.}
+Holding those centers fixed, do a nearest reassignment for the relaxed
+problem with consistent ties. The least cost for merging two entire
+levels on an axis is $64000125/11925793>Z+\delta$, by \eqref{eq:merge}.
+Thus two horizontal and three vertical centers are necessary. Both axes
+use zero and there is no room for a spare center. By ordering, both
+lowest levels go to zero, proving the relaxed minimum $Z$.
+For the other levels the masses are $31611/35,10578/35,6708/35$.
+Any displacement to a boundary of the following intervals would cost
+at least $398223/2600000>\delta$ in addition to $Z$. The intervals are
+\[
+ I_x=[.70,.73],\qquad I_1=[.55,.60],\qquad I_2=[.80,.86].
+\]
+The finite decimals here and below denote exact rational numbers.
+
+\paragraph{Returning to the original assignment.}
+The nearest assignment uses six distinct pairs. To have at most five, at
+least one coordinate must use a different center. For a label with ideal
+$u$, mass $w$, nearest interval $I$, and alternative interval $I'$,
+use $[0,0]$ for zero. At fixed centers the extra loss is at least
+\begin{equation}\label{eq:dev}
+ w\left(\operatorname{dist}(u,I')^2-\max_{x\in I}(x-u)^2\right).
+\end{equation}
+Using the actual masses, we obtain the minimum bound over alternative
+centers per label, rounded down to $0.001$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &00&01&02&10&11&12\\\midrule
+$s$ & 3.212 & 3.212 & 3.212 & 1.798 & 230.144 & 230.144 \\
+$t$ & 2.060 & 0.118 & 0.078 & 2.060 & 15.213 & 10.020 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Among six horizontal and twelve vertical changes only moving label $02$
+from vertical level 2 to level 1 can cost at most $\delta$. Its bound
+is $137/1750$. The least other bound is $104/875>\delta$. Simultaneous
+deviations cannot cancel, since all are measured at the same centers.
+
+\paragraph{Optimizing the surviving assignment.}
+Pool vertical weights $A=10578/35$ and $C=52/35$. The new center is
+$(A(47/82)+C(173/208))/(A+C)=4885/8504$. The additional cost is
+\[
+ \frac{AC}{A+C}(47/82-173/208)^2=\frac{3584007}{36261056}<\delta.
+\]
+The middle vertical group now contains $01,02,11$. All three vertical
+reports change. Only $12$ retains the upper vertical ideal. The positive
+horizontal center stays fixed. Adding $S_\infty=2421992976893/2547450048$,
+with $z=42/73$, gives \eqref{eq:example}.
+
+The table below shows what the extra constraint changes. Write
+$x=88/123$, $y=47/82$, $z'=173/208$ and $y'=4885/8504$.
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Label &00&01&02&10&11&12\\\midrule
+Horizontal, both & $0$&$0$&$0$&$x$&$x$&$x$\\
+Vertical, relaxed & $0$&$y$&$z'$&$0$&$y$&$z'$\\
+Vertical, full & $0$&$y'$&$y'$&$0$&$y'$&$z'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only labels $01$ and $02$ share a complete output pair in the full
+solution. The horizontal assignment is unchanged.
+
+\paragraph{Repeating the six types.}
+Give each cell $n$ copies, with $r=6n$, and divide $S$ by $n$.
+Lemma~\ref{lem:force} fixes both feasible sets in six-type coordinates.
+Their quadratic objectives converge uniformly on the box as $p,q,B$
+tend to one, so their minima converge. The limiting horizontal ideals
+are $1/9,2/3$ with masses $(18,18,18,3,384,384)$ and the vertical ones
+are $1/17,1/2,4/5$ with masses $(17,2,5/4,17,256,160)$.
+The preceding argument with $\delta=9/80$ and intervals
+$[.64,.69],[.47,.53],[.77,.83]$ gives
+\[
+ Z=40/51,\qquad
+ \min\text{ merge cost}=29025/4964,\qquad
+ \min\text{ boundary cost}=1161/8000.
+\]
+All deviations except the same one cost at least $18/125$ by
+\eqref{eq:dev}. The new vertical center is $520/1037$, and the exact
+extra loss is $1161/10370<9/80$. Table~\ref{tab:loss} gives
+$S_\infty/n\to547153/510$, since the eight tail contributions vanish
+after division. In particular
+\[
+ \lim_{n\to\infty}\frac{S_5-\rel_5}{\rel_5}
+ =\frac{1161/10370}{547153/510+40/51}
+ =\frac{3483}{33400733}.
+\]
+The ratio between the largest and smallest evaluation weights here is
+1024. The size of this effect need not persist near a threshold.

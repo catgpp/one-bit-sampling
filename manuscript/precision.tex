@@ -1,0 +1,144 @@
+\section{Exact and approximate reporting on the same sequence}\label{sec:curve}
+Let $K_\star$ be the least alphabet attaining $S_\infty$. Under equal
+weights, \eqref{eq:uniform} and Theorem~\ref{thm:sharp} give $K_\star=3$.
+Consider the weight perturbation
+\begin{equation}\label{eq:seq}
+ b_j=1+j/r^2,\qquad\text{all other individual weights equal to one}.
+\end{equation}
+
+\begin{theorem}[Three different costs]\label{thm:separate}
+Along \eqref{eq:seq},
+\[
+ K_\star=2r+1,\qquad
+ 0\le \frac{S_3-S_\infty}{S_\infty}\le\frac1{4r(r+1)},\qquad
+ \lim_{r\to\infty}\frac{S_2-S_4}{S_4}=\frac2{13}.
+\]
+In particular, the required fixed length for the exact optimum grows
+without bound, whereas two bits suffice for vanishing relative error.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:ideal} the coefficients are
+$X_j=2p+2q+qj/r^2$ and $Y_j=2p+q+qj/r^2$.
+The ideals $1-2/X_j,1-2/Y_j$ are positive and strictly increasing on
+each axis. By \eqref{eq:quad} they are unique. The $2r$ axis points and
+one fixed point in $D$ give exactly $2r+1$ symbols, as $J\le r$.
+
+For the second claim we give the general projection argument below.
+Take $\kappa=1+1/r$ in \eqref{eq:kant}. Finally, for each budget
+separately the perturbed optimum is between the equal-weight optimum
+and $1+1/r$ times that optimum, by comparison on each table. The last
+claim follows from \eqref{eq:uniform}.
+\end{proof}
+
+\paragraph{A classical efficiency bound.}
+For any admissible weights,
+\begin{equation}\label{eq:kant}
+ \frac{S_3}{S_\infty}-1\le\frac{(\kappa-1)^2}{4\kappa}.
+\end{equation}
+Subtract the common target in each population from the equal-weight and
+weighted unrestricted optima. Call the resulting vectors $u,v$. Use the
+inner product that sums over coordinates and populations and averages
+over sampling outcomes. The feasible centered reports form a convex set
+before imposing a message limit. The first-order condition for $u$ gives
+$\langle u,v\rangle\ge\|u\|^2$. Let $W$ multiply by $w_P$ on population
+$P$. The equal-weight optimum uses three symbols. Cauchy--Schwarz gives
+\[
+ \frac{S_3}{S_\infty}
+ \le \frac{\langle u,Wu\rangle}{\langle v,Wv\rangle}
+ \le \frac{\langle u,Wu\rangle\langle u,W^{-1}u\rangle}{\|u\|^4}
+ \le \frac{(1+\kappa)^2}{4\kappa}.
+\]
+The last step is Kantorovich's inequality~\cite[eq.~(1)]{newman}.
+It follows by averaging $w+\kappa/w\le1+\kappa$ with squared-coordinate
+weights and applying the arithmetic--geometric mean inequality.
+The constant is familiar in the study of least-squares efficiency
+\cite{bloomfield,knott}. The argument here uses a sum of variances and
+a convex set of reports.
+
+\subsection{Reducing the problem to two ordered lists}
+Write $\rel_K$ for the optimum retaining only $D_0\le K$ in
+\eqref{eq:two}, with all other statistical restrictions unchanged.
+
+\begin{lemma}[Common ordering]\label{lem:order}
+If some ordering of the ordinary labels makes each ideal coordinate
+monotone, in either direction, $S_K=\rel_K$ for every $K\ge2$.
+\end{lemma}
+\begin{proof}
+In a relaxed optimum, fix the centers used on each axis. Assign each
+ideal to a nearest center on its axis, breaking ties consistently by
+value. The loss cannot increase and the sets of used values can only
+shrink. The two resulting lists form $n_s$ and $n_t$ intervals.
+Their common refinement has at most $n_s+n_t-1$ intervals, so
+$J\le n_s+n_t-1\le D_0$. This gives a feasible representative.
+\end{proof}
+
+The scalar problem for any given number of centers is weighted
+one-dimensional least squares. If zero is used, the initial block in
+increasing order is constrained to zero. Other blocks use their weighted
+means. One may enumerate the use of zero on each axis and the division
+of the budget, then use the standard interval recurrence
+\cite{song,wang}. The statistical step is identifying when its output
+is admissible for the joint problem.
+
+\begin{proposition}[Risk at every budget]\label{thm:curve}
+For the weights in \eqref{eq:seq}, define, for $A=X,Y$ and a nonempty
+interval $I$ of indices, the mean $\bar A_I$ and the cost
+\[
+ C_A(I)=4\left(\sum_{j\in I}A_j^{-1}-|I|/\bar A_I\right).
+\]
+Let $F_A(a)$ be the minimum total cost over $a$ nonempty intervals
+partitioning $1,\ldots,r$. For $K\ge3$,
+\begin{equation}\label{eq:front}
+ S_K-S_\infty=\min_{\substack{1\le a,b\le r\\a+b\le K-1}}
+ \{F_X(a)+F_Y(b)\}.
+\end{equation}
+Risk decreases strictly from $K=2$ through $K=2r+1$. For fixed $K\ge3$,
+with $a,b$ positive integers,
+\begin{equation}\label{eq:limit}
+ \lim_{r\to\infty}r^2\frac{S_K-S_\infty}{S_\infty}
+ =\frac1{26}\min_{a+b=K-1}\left(\frac1{64a^2}+\frac1{27b^2}\right).
+\end{equation}
+If $K\to\infty$ and $K=o(r)$, the optimal allocation satisfies
+$a/b\to3/4$ and the relative excess multiplied by $r^2(K-1)^2$
+converges to $343/44928$.
+\end{proposition}
+
+\begin{proof}
+A block has optimal report $1-2/\bar A_I$, so its loss is $C_A(I)$.
+Equivalently
+\[
+ C_A(I)=4\sum_{j\in I}\frac{(A_j-\bar A_I)^2}{A_j\bar A_I^2}.
+\]
+Assigning even one axis value to zero costs at least
+$(A_j-2)^2/A_j\ge1/3$. By the last identity, using one positive center
+per axis costs at most
+\[
+ \frac{q^2(r^2-1)}{3r^3}(4^{-3}+3^{-3})<1/3 .
+\]
+Thus zero is excluded. Lemma~\ref{lem:order} gives \eqref{eq:front}.
+Splitting any nonsingleton interval strictly reduces its cost since
+the two subinterval means differ. The first strict decrease follows
+from Theorem~\ref{thm:sharp}.
+
+Write $c_X=4,c_Y=3$. Uniformly on all intervals,
+$A_j=c_A+O(1/r)$ and $A_j-\bar A_I=q(j-\bar j_I)/r^2$.
+The minimum sum of within-block squared index deviations for $a$
+blocks, denoted $H_r(a)$, uses lengths differing by at most one, by
+discrete convexity of $(n^3-n)/12$. If $r=ad+s$ with $0\le s<a$,
+\[
+ H_r(a)=\frac{(a-s)(d^3-d)+s((d+1)^3-d-1)}{12},\qquad
+ F_A(a)=\frac{4q^2 H_r(a)}{r^4 c_A^3}\bigl(1+O(r^{-1})\bigr).
+\]
+The bound on the relative factor holds before taking the minimum and
+the singleton case has zero cost. For $1\le a\le K=o(r)$ the first
+identity gives $H_r(a)=r^3(1+O(K^2/r^2))/(12a^2)$ uniformly.
+As $S_\infty/r\to26/3$, this proves \eqref{eq:limit}. For growing
+budgets, the limiting objective for $a/(K-1)$ is strictly convex,
+diverges at both endpoints, and has its unique minimum at $3/7$.
+Rounding to the nearest integer changes the scaled objective by $o(1)$.
+\end{proof}
+
+For three and four symbols the constants in \eqref{eq:limit} are
+$7/3456$ and $43/44928$. The fourth symbol reduces the leading
+\emph{excess} by about $53\%$. Both reports still fit in two bits.

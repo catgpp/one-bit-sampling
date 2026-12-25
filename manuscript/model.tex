@@ -1,0 +1,204 @@
+\section{The sampling design and its two relevant records}\label{sec:model}
+There are $M=r+2$ units, $r\ge2$. Two designated units carry labels
+$0,1$. The others have labels $o_1,\ldots,o_r$. We use $j$ for the index
+of ordinary unit $o_j$. A type is a signed integer. Its absolute value is the
+cost and its sign indicates a hit $(+)$ or a miss $(-)$. A population $P$
+assigns one admissible type to each label.
+\[
+\begin{array}{c|cc}
+  &\text{hit types}&\text{miss types}\\\hline
+0 &3&-1,-2\\
+1 &2,3&-2,-3\\
+\text{each ordinary label}&2,3,4&-3,-4
+\end{array}
+\]
+There are $12\cdot5^r$ populations. For fixed $P$, sample in a uniformly
+random order without replacement. Retain the first item that makes the
+cumulative cost \emph{strictly greater} than $\tau=4r+1$ and stop there.
+If this never happens, retain the entire population.
+
+The encoder observes the unordered labeled record $L$. Both parties
+know its multiset of signed types $T(L)$. Write $f_i(L)$ for the indicator
+that all sampled units are hits and designated unit $i$ is sampled.
+The target is $(\E_P f_0,\E_P f_1)$. A table $v$ assigns each reachable
+record a vector in $[0,2]^2$ with
+\begin{equation}\label{eq:unb}
+ \E_P v_i=\E_P f_i\qquad (i=0,1,\ \text{every }P).
+\end{equation}
+The allowance above one permits compensation. It applies to individual
+reports, while their expectations are probabilities.
+
+The parties agree on the table in advance. For deterministic exact recovery the smallest alphabet for this table is
+\begin{equation}\label{eq:alphabet}
+ K(v)=\max_T\bigl|\{v(L):T(L)=T\}\bigr|.
+\end{equation}
+Distinct vectors for one $T$ need distinct symbols, and numbering them
+separately within each $T$ suffices. The worst-case fixed length is
+$\lceil\log_2 K(v)\rceil$ bits. All constraints below use \emph{at most}
+the given alphabet size.
+
+\subsection{Eliminating the unbiasedness equations}
+Any $r$ costs sum to at most $4r$. A proper record therefore omits exactly
+one unit. Put $e(P)=|\{i:\sum_{j\ne i}|P_j|\le\tau\}|$, where the indices
+here run over all units. Each attainable proper record has probability
+$1/M$, according to which unit came last. The full record $F_P$ has
+probability $e(P)/M$.
+
+\begin{lemma}\label{lem:free}
+All admissible tables are parametrized by independent numbers
+$x_j,y_j,z\in[0,1]$. In the proper all-hit record
+$D=(3,3,4^{r-1})$, the outputs are
+\[
+ (1,1),\qquad (s_j,0)=(1-x_j,0),\qquad (0,t_j)=(0,1-y_j).
+\]
+These cases omit an ordinary label, unit 1, or unit 0, respectively.
+In the last two cases $j$ is the ordinary label of type 3. In
+$H=(2,4^r)$ the output is $(0,1-z)$. All remaining proper records report
+$f$. Whenever $e(P)>0$ the full output is
+\begin{equation}\label{eq:comp}
+ v(F_P)=f(F_P)+\frac1{e(P)}
+ \sum_{L\text{ proper, attainable under }P}\bigl(f(L)-v(L)\bigr).
+\end{equation}
+Powers in a multiset indicate multiplicity.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Complete a proper record containing a miss by another miss. At least one
+miss is then always observed. Nonnegativity and \eqref{eq:unb} force zero
+on the given record. Complete an all-hit proper record by a miss. Only
+that proper record can earn a reward, so $0\le v_i(L)\le f_i(L)$.
+Equation~\eqref{eq:unb} gives \eqref{eq:comp}. If some completion has
+$e=0$, all its attainable reductions vanish by nonnegativity.
+
+A proper all-hit record has deficit at most two from $r+1$ copies of 4
+and includes a designated label. The possibilities are $D,H$ and
+$E=(3,4^r)$. For an omitted ordinary label, completing with cost 4 gives
+$e=0$. In $E$, either missing designated label can have cost 3, again
+giving $e=0$. Thus $E$ has the two fixed outputs $(1,0),(0,1)$.
+In $H$ the missing unit is 0. In $D$ the only free records omit a
+designated unit.
+
+For a proper record of cost $\tau+d$ completed with cost $c$, a retained
+unit contributes to $e$ precisely when its cost is at least $d+c$.
+The following counts use the displayed order of completing types.
+\[
+\begin{array}{c|c|cc|cc}
+ &\text{missing unit}&\text{hit}&e&\text{miss}&e\\\hline
+ D,\ x_j&1&2,3&r+1,r-1&-2,-3&r+1,r-1\\
+ D,\ y_j&0&3&r-1&-1,-2&r+1,r+1\\
+ H,\ z&0&3&r&-1,-2&r+1,r
+\end{array}
+\]
+There is at most one adjustable term per coordinate in any completion.
+All displayed counts are positive, so every choice in the box gives
+reports in $[0,2]^2$ and satisfies \eqref{eq:unb}.
+\end{proof}
+
+\begin{proposition}[Alphabet identity]\label{prop:count}
+Let $n_s,n_t$ count distinct values on each axis, including zero if used.
+Then
+\begin{equation}\label{eq:two}
+ \begin{aligned}
+ D_0&=1+n_s+n_t-\ind\{\text{both axes use zero}\},\\
+ J&=|\{(s_j,t_j):1\le j\le r\}|,\qquad K(v)=\max\{D_0,J\}.
+ \end{aligned}
+\end{equation}
+One symbol is infeasible. Two symbols force $x_j=y_j=1$ for every $j$.
+Three suffice if each axis is constant, for any $z$.
+\end{proposition}
+
+\begin{proof}
+Record $D$ has $D_0$ vectors. In the full multiset $D+3$, both designated
+units and one ordinary label $j$ have type 3, and $e=r-1$. The vector
+$(1+x_j/(r-1),1+y_j/(r-1))$ takes exactly $J$ values. For completeness,
+the other extensions of $D$ with adjustable terms obey
+\[
+\begin{array}{c|cccc}
+T&D+2&D+(-1)&D+(-2)&D+(-3)\\\hline
+\text{upper bound}&1+n_s&n_t&n_s+n_t&1+n_s .
+\end{array}
+\]
+Indeed a miss of cost 2 can be either designated unit. A hit of cost 2
+or a miss of cost 3 can instead belong to an ordinary label, which
+adds at most one fixed vector. A miss of cost 1 identifies unit 0.
+The adjustable extensions of $H$ have just one vector each, since both
+designated types are then determined. All remaining records have at most
+two literal vectors. The bounds are at most $D_0$. The conclusions follow
+from $E$ and the intersection of the two axes in $D$.
+\end{proof}
+
+\subsection{An exact expression for the risk}
+Let $\ActivePops$ contain the populations on which at least one $f_i$ has positive
+design variance. Give these populations evaluation weights
+$1\le w_P\le\kappa$, after a common rescaling. Keep \eqref{eq:unb} on
+\emph{all} populations. Set
+\begin{equation}\label{eq:risk}
+ S(v)=M\sum_{P\in\ActivePops} w_P\sum_{i=0}^1\Var_P(v_i),\qquad
+ S_K=\min_{K(v)\le K}S(v),\qquad R_K=\frac{S_K}{M\sum_P w_P}.
+\end{equation}
+By default, $w_P=0$ off $\ActivePops$. When averaging over the full product space we give the inactive populations positive weight too. This changes $R_K$ by a common factor and preserves all ratios. $S_\infty$ relaxes only the alphabet
+limit. Minima exist for $K\ge2$ since the equality patterns define a finite
+union of closed sets in a compact box.
+
+Put
+\[
+ B=\frac{r+1}{r+2},\qquad p=1+\frac1{r+1},\qquad
+ q=1+\frac1{r-1},\qquad d_z=1+\frac1r .
+\]
+For each ordinary label $j$, Table~\ref{tab:loss} lists eight populations.
+All other ordinary units have type 4. The weights $a,b,m,n,\nu,\ell$ suppress the subscript $j$.
+Each of $\nu$ and $\ell$ is the sum of two individual weights.
+
+\begin{table}[ht]
+\centering
+\caption{Contributions to $S$ before multiplication by the indicated weights.
+A grouped row gives the contribution of each population separately.}
+\label{tab:loss}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Types of $0,1,j$ & Weight or sum & $M$ times the variance sum\\
+\midrule
+$(3,2,3)$ & $a$ & $B+p x_j^2$\\
+$(3,3,3)$ & $b$ & $2B+q(x_j^2+y_j^2)$\\
+$(3,-2,3)$ & $m$ & $B-2x_j+p x_j^2$\\
+$(3,-3,3)$ & $n$ & $B-2x_j+q x_j^2$\\
+$(-1,3,3),(-2,3,3)$ & $\nu$ & $B-2y_j+p y_j^2$\\
+$(3,3,-3),(3,3,-4)$ & $\ell$ & $2B$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The other eight populations have every ordinary unit of type 4. Order
+the designated types as
+\[
+ (3,2),(3,3),(-1,3),(-2,3),(3,-2),(3,-3),(-1,2),(-2,2).
+\]
+Their respective contributions before weighting are
+\[
+ 2B+d_z z^2,\quad 2B,\quad B,\quad B,\quad B,\quad B,\quad
+ B-2z+pz^2,\quad B-2z+d_z z^2.
+\]
+To verify exhaustiveness, in an all-hit population a designated coordinate
+varies exactly when its label can be omitted. With one miss, that miss
+must be omissible for either coordinate to vary. Listing the completions
+of $D,E,H$ with these properties gives precisely the $8r+8$ populations
+above. Every adjustable completion is on the list. Outside it the outputs
+have zero variance. Each varying literal coordinate has success probability
+$1/M$ or $1-1/M$, so its scaled variance is $B$. If a reduction $x$
+has full-record literal value $h$, the scaled change in second moment is
+$(1+1/e)x^2-2(1-h)x$. The mean stays fixed. This proves the entries.
+
+After optimizing the independent $z$ term, define
+\begin{equation}\label{eq:ideal}
+\begin{aligned}
+ X_j&=p(a_j+m_j)+q(b_j+n_j),&s_j^*&=1-(m_j+n_j)/X_j,\\
+ Y_j&=qb_j+p\nu_j,&t_j^*&=1-\nu_j/Y_j .
+\end{aligned}
+\end{equation}
+Both ideals are interior. Completing squares gives
+\begin{equation}\label{eq:quad}
+ S(v)-S_\infty=\sum_{j=1}^r
+ \bigl[X_j(s_j-s_j^*)^2+Y_j(t_j-t_j^*)^2\bigr].
+\end{equation}
+Table~\ref{tab:loss} gives $S_\infty>0$. Keep this constant when taking risk ratios.

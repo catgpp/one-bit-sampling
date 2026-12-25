@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{color}
+\definecolor{refink}{rgb}{0.02,0.27,0.39}
+\usepackage[colorlinks=true,linkcolor=refink,citecolor=refink,urlcolor=refink]{hyperref}
+\hypersetup{pdftitle={The price of one bit in unbiased sum-quota sampling},
+pdfauthor={Xianran Ba},
+pdfsubject={Design-based estimation with a deterministic message budget},
+pdfkeywords={sum-quota sampling, design unbiasedness, finite populations, communication constraints, vector quantization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ActivePops}{\mathcal I}
+\newcommand{\rel}{\widetilde S}
+\newcommand{\Rplus}{\mathbb R_{>0}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Unbiased sum-quota sampling}\hfill\textit{Research draft}\qquad}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\textfloatsep}{12pt}
+\widowpenalty=7000
+\clubpenalty=7000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\scshape Finite-population inference \hfill Research draft v2.2 \quad 25 December 2026}
+\par\noindent\rule{\linewidth}{.5pt}
+\begin{center}
+{\LARGE\bfseries The price of one bit in unbiased\\[3pt]sum-quota sampling\par}
+\vspace{4pt}
+\setlength{\parskip}{0pt}
+{\large Xianran Ba\par}
+{\small Zhejiang University of Technology, Hangzhou, China\par}
+{\footnotesize\href{https://orcid.org/0009-0003-0673-9519}{https://orcid.org/0009-0003-0673-9519}\par}
+\end{center}
+
+\begin{abstract}
+A recipient observes the sampled types without their labels.
+How much does one extra bit about the labels reduce the variance of
+two design-unbiased estimates? For a family of heterogeneous sum-quota
+designs, we optimize deterministic reports under fixed-length messages.
+With equal weights, reducing the budget from two bits to one raises
+optimal risk by a fraction approaching $2/13$ from above, while the
+absolute increase averaged over active populations tends to zero.
+Under a vanishing weight perturbation, exact optimality requires $2r+1$
+symbols for $r+2$ units, yet three symbols give relative excess risk
+of order $r^{-2}$. Unbiasedness couples the two outputs on complete
+samples. For five and six symbols we derive sharp weight-ratio
+thresholds for when this coupling can change the optimum.
+\par\smallskip\noindent\textit{Keywords.} Sum-quota sampling, design unbiasedness,
+finite populations, communication constraints, vector quantization.
+\end{abstract}
+
+\section{A question about the sampled labels}\label{sec:intro}
+Consider an audit with outcome-dependent costs. For each of two
+designated units, we want the probability that the audit includes that
+unit and that every sampled unit is a hit. The recipient knows the
+multiset of outcomes and costs. If all observations are hits and one
+unit is missing, either designated unit could be absent, or both could
+be present. A single bit cannot distinguish all three possibilities.
+
+We require unbiasedness under the sampling design for every fixed
+population. This leaves room to reduce an estimate on a partial sample
+and compensate on a complete one. A single message must carry both
+estimates. We choose a family in which the sample omits at most one
+unit. This lets us eliminate all unbiasedness equations before choosing
+the message.
+
+The first question is how much the second bit is worth. We solve it
+uniformly over population sizes and bounded weight ratios
+(Theorem~\ref{thm:sharp}). The second is how many symbols are needed
+for exact or approximate optimality under nearly equal weights
+(Theorem~\ref{thm:separate} and Proposition~\ref{thm:curve}).
+The third is when two separate scalar optimizations suffice.
+Theorems~\ref{thm:grid} and~\ref{thm:threshold} answer this by tracking
+the number of pairs of scalar outputs that must be recoverable.
+
+\paragraph{A four-unit example.}
+Let the two designated units cost 3 each and the other two cost 3 and 4.
+All four are hits. Stop just after the cumulative cost exceeds 9, or
+when the sample is complete. If the last unit costs 3, the recipient
+sees $\{3,3,4\}$ in all three cases. The literal reports are
+$(0,1),(1,0),(1,1)$. If the last unit costs 4, the recipient sees the
+complete sample. Each case has probability $1/4$.
+
+With one bit the first two reports must both become $(0,0)$ in any
+table valid across the family (Proposition~\ref{prop:count}). The third
+stays $(1,1)$. To keep both means at $3/4$, the complete sample must
+now report $(2,2)$. The variance of each coordinate rises from $3/16$
+for the literal report to $11/16$. Theorem~\ref{thm:sharp} compares
+the best tables over the entire family, allowing optimization on both
+sides of the comparison.
+
+\input{context}
+\clearpage
+\input{model}
+\input{price}
+\input{precision}
+\input{pairs}
+\section{Discussion}\label{sec:discussion}
+The sharp price comes from the output forced by the two-symbol budget on
+a single anonymous record. The loss from ignoring pairs has a different
+source. Compensation, required by unbiasedness, can reveal which of several
+scalar outputs were paired. More symbols allow a richer set of such pairs
+even as both optimal risks decrease.
+
+These statements concern a specified family of heterogeneous supports.
+Changing the admissible types, allowing several omissions, giving the
+decoder less side information, or permitting stochastic encoders changes
+the feasible set. The exact-alphabet result also assumes reproduction of
+real outputs without tolerance.
+
+\appendix
+\input{fixed}
+\input{hand}
+\input{threshold}
+\input{checks}
+\input{references}
+
+\paragraph{Use of AI.}
+ChatGPT and Codex contributed substantially to the mathematical
+exploration, derivations, implementation, checks and writing of this
+draft. DeepSeek assisted with alternative derivations and checks.
+Gemini assisted with literature searches and critical reading.
+The included programs check finite instances. The general proofs remain
+open to scrutiny. This draft has not undergone external peer review.
+\end{document}

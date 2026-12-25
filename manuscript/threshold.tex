@@ -1,0 +1,209 @@
+\clearpage
+\section{Weight thresholds for five and six symbols}\label{sec:threshold}
+This appendix concerns $S_K-\rel_K$ at a fixed alphabet size. Define
+\[
+ \psi(x)=x(x-2),\qquad U(k)=\frac{k(1+2k)}{k+2},\qquad
+ B_*(k)=\frac{2k^2}{k+4},\qquad
+ V(k)=\frac{k+B_*(k)}{k+B_*(k)+2}.
+\]
+Let $k_5,k_6$ be the roots in the indicated intervals.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$K$& Equation & Interval & Approximate root\\\midrule
+5&$\psi((1+k)V(k))\psi(U(k))=1$ &$(2.27,2.28)$&$2.27124445$\\
+6&$\psi(k)\psi(U(k))=1$ &$(2.19,2.20)$&$2.19620549$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each interval's endpoints direct substitution gives a product below
+and above one, respectively. The two arguments of $\psi$ exceed two
+and increase there. This establishes existence and uniqueness within
+each interval. For $K=6$, subtracting one from the product gives
+$(k-1)^2(4k^4-13k^2-12k-4)/(k+2)^2$.
+
+\begin{theorem}[A guarantee across sizes]\label{thm:threshold}
+Fix $K=5$ or $6$. If $1\le\kappa\le k_K$, then $S_K=\rel_K$ at every
+size for all admissible weights. If $\kappa>k_K$, there are $K+1$ fixed
+types of ordinary-label weights with positive limiting frequencies and
+a constant $\eta>0$ such that for every sufficiently large integer $r$
+their rounded frequencies give
+\[
+ \frac{S_K-\rel_K}{\rel_K}\ge\eta .
+\]
+The constant may depend on the design and on $\kappa$.
+\end{theorem}
+
+\subsection{A necessary condition for a gap}
+Normalize weights to $[1,k]$, where $k=\kappa$. Suppose a gap exists.
+Then $r>K$. Reassign a relaxed optimum to nearest centers, consistently
+breaking ties and discarding unused centers. Each remaining positive
+center is a weighted mean of its assigned ideals. If zero is not used
+on both axes, $J\le\lfloor(K-1)^2/4\rfloor\le K$. If either axis uses
+only one value, $J\le K$ as well. A gap therefore requires a shared
+zero and at least one positive center on each axis.
+
+Write $h,g$ for the smallest positive centers. Denote the weighted means
+of the ideals currently assigned to zero by $l_x,l_y$, with total masses
+$W_x,W_y$. Let
+\[
+ P=W_xl_x^2,\qquad Q=W_yl_y^2,\qquad \rho_x=h/l_x,\qquad \rho_y=g/l_y .
+\]
+Replace the horizontal zero by $l_x$ and send the vertical zero group
+to $g$. The axis count remains feasible and no zero is needed, hence
+$J\le K$. This changes the cost by $-P+Q\psi(\rho_y)$. Reversing the
+axes gives $-Q+P\psi(\rho_x)$. Both changes must be strictly positive,
+which implies
+\begin{equation}\label{eq:needed}
+ \rho_x>2,\qquad \rho_y>2,\qquad \psi(\rho_x)\psi(\rho_y)>1.
+\end{equation}
+
+\subsection{Restrictions imposed by the original weights}
+For this direction take $k\le2.28$ and $r\ge6$. Let $\bar d=(p+q)/2$.
+In \eqref{eq:ideal}, $s^*$ increases with $a,b$ and decreases with $m,n$.
+For the $n$ derivative use $p+q-(q-p)k>0$. Thus
+\[
+ L_r=1-\frac{k}{\bar d(1+k)}\ \le s^*\le\
+ H_r=1-\frac{1}{\bar d(1+k)},\qquad \rho_x\le H_r/L_r\le k.
+\]
+Write $t^*(z')=(z'+A)/(z'+C)$ for $z'=b/\nu$, with
+$A=(p-1)/q\ge0$ and $C=p/q\le1$. For $z_2\ge z_1>0$,
+\[
+ \frac{t^*(z_2)}{t^*(z_1)}=
+ \frac{z_2+A}{z_1+A}\frac{z_1+C}{z_2+C}
+ \le\frac{z_2}{z_1}\frac{z_1+1}{z_2+1}.
+\]
+Putting $z_2=k/2$ and $z_1=1/(2k)$ gives $\rho_y\le U(k)$.
+Equation~\eqref{eq:needed} already excludes $k\le k_6$ for six symbols,
+including equality. If either upper bound is at most two, the strict
+conditions fail immediately.
+
+For five symbols $n_s+n_t\le5$ and $n_sn_t>5$ require a full $2$ by $3$
+or $3$ by $2$ grid. The same $b$ controls both coordinates at each cell.
+
+\paragraph{Two horizontal values.}
+A label sent to horizontal zero and the largest vertical center has
+$s^*\le H_r/2$ and $t^*>g$ by nearest assignment. Holding its $b$ fixed,
+\[
+ s^*\ge1-\frac{2k}{p(1+k)+q(b+k)}
+       \ge1-\frac{2k}{\bar d(1+b+2k)} .
+\]
+Consequently $b\le D(k)=2k^2/(k+2)-1$ by $\bar d\ge1$.
+If $D(k)<1$ the label cannot exist. Otherwise the vertical ratio bound
+gives $\rho_y\le D(k)(1+2k)/(D(k)+2)$. Both upper bounds increase.
+Even at $k=2.28$ their product after applying $\psi$ is
+$15424357486041/32868722265625<1$, ruling out two horizontal and three vertical values.
+
+\paragraph{Three horizontal values.}
+A label sent to vertical zero and the largest horizontal center satisfies
+$s^*>h$ and $t^*\le g/2$. The maximum vertical ideal divided by this
+label's ideal is at least two. By the ratio bound this requires
+\[
+ \frac{k}{k+2}\bigg/\frac b{b+2k}\ge2,\qquad b\le B_*(k).
+\]
+Here $s^*\le1-2/[p(k+1)+q(b+1)]\le1-2/[\bar d(k+b+2)]$.
+The ratio of this last expression to $L_r$ is largest at $\bar d=1$,
+so $\rho_x\le(1+k)V(k)$. Equation~\eqref{eq:needed} excludes $k\le k_5$.
+This proves the first assertion of Theorem~\ref{thm:threshold}.
+
+\subsection{A construction with positive limiting frequencies}
+Take $k_K<k<\kappa$ sufficiently close to $k_K$. First work in a
+limiting objective with $p=q=B=1$. Write
+\[
+ L=\frac1{1+k},\qquad M_0=\frac{k+1}{k+3},\qquad
+ l=\frac1{1+2k},\qquad H_0=\frac{k}{k+1},\qquad G_0=\frac{k}{k+2}.
+\]
+For five symbols take $h_1<h_2<V(k)$ close to $V(k)$ and $g_1=G_0$.
+For six take $h_1<h_2\le H_0$ close to $H_0$ and
+$g_1<g_2\le G_0$ close to $G_0$. Choose $0.1<c<0.6$ so that
+\begin{equation}\label{eq:freq}
+ P_0\psi(h_1/L)>Q_0,\qquad Q_0\psi(g_1/l)>P_0,\qquad
+ P_0=2L,\quad Q_0=(1+c)l .
+\end{equation}
+Indeed the product of the two $\psi$ factors is strictly above one
+before separating the centers and remains so for small separations.
+At the root the bounds on $c$ meet at $2L/(l\psi(U(k_K)))-1$,
+with $L,l$ evaluated there. Substituting the two bracketing intervals
+bounds this expression strictly between $0.1$ and $0.6$. Continuity
+gives the required choices. We fix all centers before varying frequencies.
+
+In Table~\ref{tab:freq} the row $F$ is present only for five symbols.
+In that case choose $1<b'<B_*(k)$ sufficiently near $B_*(k)$ so that
+its horizontal ideal exceeds $h_2$ and its vertical ideal is below
+$G_0/2$. Such a choice follows from the defining identity for $V$ and
+$B_*/(B_*+2k)=G_0/2$.
+
+Use all pairs of anchor centers in the last row. As the centers approach
+their stated limits, $2h_i/(1-h_i)-k$ approaches $B_*(k)$ for $K=5$
+and $k$ from below for $K=6$. The quantity $k(1-g_j)/(2g_j)$ tends to
+one from above or equals one. Thus the coefficients lie in $[1,k]$ for
+the indicated choices. Split $\nu$ equally between its two populations.
+
+\begin{table}[ht]
+\centering\small
+\caption{Ordinary-label weights, limiting ideals and relative masses.
+All unlisted evaluation weights equal one.}\label{tab:freq}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Type & $(a,b,m,n,\nu/2)$ & $(s^*,t^*)$ & Mass\\\midrule
+$A$ & $(1,1,k,k,k)$ & $(L,l)$ & $\eps$\\
+$B'$ & $(k,1,1,1,k)$ & $(M_0,l)$ & $c\eps$\\
+$E$ & $(1,1,k,k,1)$ & $(L,1/3)$ & $\eps^2$\\
+$F$ & $(k,b',1,1,k)$ & $\bigl(\frac{k+b'}{k+b'+2},\frac{b'}{b'+2k}\bigr)$ & $\eps^2$\\
+Anchor & $\bigl(\frac{2h_i}{1-h_i}-k,k,1,1,\frac{k(1-g_j)}{2g_j}\bigr)$
+ & $(h_i,g_j)$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consider the excess in \eqref{eq:quad} with these unnormalized masses.
+The anchor coordinates together with a shared zero give a competitor of
+cost at most
+\begin{equation}\label{eq:competitor}
+ \eps(P_0+Q_0+C_0)+O(\eps^2),\qquad C_0=c(k+3)(h_1-M_0)^2.
+\end{equation}
+Here $A$ uses $(0,0)$, and $B'$ uses $(h_1,0)$.
+Suppose along some sequence $\eps\downarrow0$ a relaxed optimizer
+does not use a shared zero. Each anchor has mass one, so each distinct
+anchor coordinate has an available center within $O(\sqrt\eps)$.
+The $K-2$ within-axis distinct coordinates plus the fixed vector
+$(1,1)$ leave at most one extra scalar center. Pass to a subsequence
+fixing its axis and its limiting location. A missing extra center
+can be treated as an unused one.
+
+Divide by $\eps$ and retain only the contributions of $A,B'$. With the
+extra center on the vertical axis, their horizontal limiting cost is at
+least $P_0(h_1/L-1)^2+C_0$. With the extra center on the horizontal
+axis, their vertical contribution is at least $Q_0(g_1/l-1)^2$ and
+their horizontal contribution is at least $C_0$. To see the latter
+write $u=2(1+k)$ and $v'=c(k+3)$. If $A$ takes an anchor, it costs
+at least $u(h_1-L)^2>C_0$. If both take the extra center, their cost
+is at least $uv'(M_0-L)^2/(u+v')>C_0$. If only $A$ takes it, $B'$
+pays at least $C_0$. The strict comparisons follow from $u>6$,
+$0<v'<3.18$, $L<.32$, $.61<M_0<.63$ and $.65<h_1<.70$.
+
+In either case \eqref{eq:freq} makes the limiting lower bound strictly
+larger than the coefficient in \eqref{eq:competitor}, a contradiction.
+Thus every relaxed optimum uses a shared zero for sufficiently small
+$\eps$. No other centers remain available besides the anchor centers,
+which converge to their indicated values. The choices below are strict in the limit.
+Indeed $2L<h_1$, $2l<g_1$, $h_1/2<M_0<h_1$ and
+$g_1/2<1/3<g_1$. In row $F$ the horizontal ideal exceeds $h_2$
+and the vertical ideal is below $g_1/2$. Thus the additional pairs are $(0,0)$ for $A$, $(h_1,0)$
+for $B'$, $(0,g_1)$ for $E$ and, for five symbols, $(h_2,0)$ for $F$.
+Together with the anchor pairs these give $K+1$ pairs. Hence there is no
+jointly feasible relaxed optimizer. Compactness gives a strict gap.
+
+\paragraph{Returning to integer sizes.}
+Fix one sufficiently small \emph{positive} $\eps$ now. Normalize the
+masses to positive proportions $\lambda_i$. Give each type
+$\lfloor r\lambda_i\rfloor$ copies and distribute the remaining labels
+one each in a fixed order. By Lemma~\ref{lem:force} the two problems can
+both be posed on the fixed box of type coordinates once every type occurs.
+Their feasible sets are compact and fixed. For $S/r$, coefficients
+converge as the proportions converge, $p,q,B\to1$, and the eight remaining
+populations contribute $o(1)$. This gives uniform convergence on each
+feasible set and convergence of both minima. The limiting denominator
+is positive by the two fixed-variance rows per label. Half the limiting
+relative gap serves as $\eta$. This proves the second assertion for
+all sufficiently large integers $r$. \hfill$\square$

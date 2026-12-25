@@ -1,0 +1,95 @@
+\section{The sharp price of one bit}\label{sec:price}
+With one bit the recipient can distinguish two reports for each $T$.
+With two bits the limit is four, even if three would suffice.
+For $K\ge3$, including $K=\infty$, write
+$\Gamma_K=(S_2-S_K)/S_K$.
+
+\begin{theorem}[Uniform bound over population sizes]\label{thm:sharp}
+For every finite $r\ge2$, every $\kappa\ge1$ and every admissible weight
+vector,
+\begin{equation}\label{eq:L}
+ \Gamma_K>L(\kappa)
+ :=\frac{3+5\kappa}{3+17\kappa+24\kappa^2+8\kappa^3},
+ \qquad 3\le K\le\infty.
+\end{equation}
+For each $\kappa$ the infimum over sizes and weights equals $L(\kappa)$.
+One sequence attains this limit for all the indicated budgets.
+\end{theorem}
+
+\begin{proof}
+It suffices to compare the best two-symbol table to a particular
+three-symbol table. In the former $x_j=y_j=1$. Keep its optimal $z$.
+Within each group of eight in Table~\ref{tab:loss}, suppress $j$ and put
+\[
+ P=a+b,\quad Q=b,\quad A=m+n,\quad C=\nu,\qquad
+ E_x=\frac{a+m}{r+1}+\frac{b+n}{r-1},\quad
+ E_y=\frac b{r-1}+\frac \nu{r+1}.
+\]
+Thus $X=P+A+E_x$ and $Y=Q+C+E_y$. The weighted contribution $T_j$ at
+the forced values is
+\[
+ \begin{aligned}
+ T_j&=(1+B)(P+Q)+(B-1)(A+C)+2B\ell+E_x+E_y\\
+ &\le 2(P+Q)+4\kappa B+E_x+E_y .
+ \end{aligned}
+\]
+Use the same two positive axis values in every group,
+$d_0=1/(1+\kappa)$ and $d_1=1/(1+2\kappa)$, so that
+$x_j=1-d_0$ and $y_j=1-d_1$. This is feasible with three symbols by
+Proposition~\ref{prop:count}. Writing $h_i=2d_i-d_i^2$, the decrease is
+\[
+ G_j=h_0P+h_1Q-d_0^2 A-d_1^2 C+h_0E_x+h_1E_y.
+\]
+Define
+\[
+ g=\frac2{1+\kappa}+\frac1{1+2\kappa},\qquad
+ \beta=\frac{g}{6+4\kappa}.
+\]
+The first four terms of $G_j$ equal $g$ at $P=2,Q=1,A=C=2\kappa$.
+Since $P\ge2,Q\ge1,A,C\le2\kappa$ and
+$h_0\ge h_1\ge 1/(1+\kappa)\ge2\beta$, those terms are at least
+$g+2\beta(P+Q-3)=2\beta(P+Q)+4\kappa\beta$.
+Also $h_0\ge3\kappa\beta$, as clearing positive denominators reduces the
+claim to $6+19\kappa+16\kappa^2+\kappa^3\ge0$. Since $rE_x\ge4$,
+\[
+ \begin{aligned}
+ G_j-\beta T_j
+ &\ge4\kappa\beta(1-B)+(h_0-\beta)E_x+(h_1-\beta)E_y\\
+ &\ge\frac{4\kappa\beta}{r+2}+\frac{8\kappa\beta}{r}.
+ \end{aligned}
+\]
+The eight remaining populations contribute at most $10\kappa B$ to
+$S_2$, by testing $z=0$, and their contribution is unchanged by the
+comparison. Summing yields
+\[
+ (S_2-S_3)-\beta S_2\ \ge\
+ \kappa\beta\left(\frac{4r}{r+2}+8-10B\right)
+ =\kappa\beta\,\frac{2r+6}{r+2}>0 .
+\]
+As $0<S_\infty\le S_K\le S_3$, this proves \eqref{eq:L} by
+$\beta/(1-\beta)=L(\kappa)$.
+
+For sharpness take $a_j=b_j=1$ and every other individual weight equal to
+$\kappa$. The ideals are constant on each axis, so $S_3=S_\infty$.
+In the limit $p,q,B\to1$ the group contribution at the forced values
+tends to $6+4\kappa$. The improvement obtained by choosing both ideals
+tends to $4/(2+2\kappa)+1/(1+2\kappa)=g$ per group. The other eight
+populations contribute $O(1)$ altogether. Thus $\Gamma_K$ tends to
+$g/(6+4\kappa-g)$ as claimed.
+\end{proof}
+
+\paragraph{Absolute scale.}
+Under equal weights put $A_x=2p+2q,\ A_y=2p+q,\ A_z=p+2d_z$.
+Direct minimization gives
+\begin{equation}\label{eq:uniform}
+ \begin{aligned}
+ S_3=S_\infty&=(11r+10)B-4r/A_x-4r/A_y-4/A_z,\\
+ S_2-S_3&=r(A_x-2)^2/A_x+r(A_y-2)^2/A_y .
+ \end{aligned}
+\end{equation}
+Consequently $S_\infty/r\to26/3$, $(S_2-S_3)/r\to4/3$ and the
+relative increase tends to $2/13$. Averaged over the $8r+8$ active
+populations, the absolute increase is asymptotic to $1/(6r)$. Averaging
+over the full product space instead divides the scaled difference by
+$M\cdot12\cdot5^r$. Appendix~\ref{sec:fixed} treats the separate question
+of optimizing the weights at a \emph{fixed} size.

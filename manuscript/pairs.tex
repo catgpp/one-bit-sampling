@@ -1,0 +1,128 @@
+\section{When the pairing constraint changes the answer}\label{sec:pairs}
+With $D_0\le K$ we have $n_s+n_t\le K-1$ unless both axes use zero.
+In the latter case the sum can reach $K$. For example, both axes can
+use $\{0,1/2\}$ at $K=4$. Thus \eqref{eq:two} gives
+\[
+ J\le\min\{r,n_s n_t\}\le\min\{r,\lfloor K^2/4\rfloor\}
+ \quad\text{if }D_0\le K.
+\]
+This proves safety for $K\le4$ or $r\le K$. Outside this range it is easy
+to draw a grid violating the count. To conclude that omitting $J$ can
+bias an optimized risk, we must force \emph{every} relaxed optimum to
+violate the count with weights attainable in the sampling design.
+
+\begin{theorem}[Exact range for dropping the pair count]\label{thm:grid}
+Fix integers $r,K\ge2$. Allow arbitrary positive evaluation weights.
+Then $S_K=\rel_K$ for every weight vector if and only if
+\[
+ K\le4\qquad\text{or}\qquad r\le K.
+\]
+For $K\ge7$ and $r\ge K+1$, a strict gap is possible under every prescribed
+weight-ratio bound $\kappa>1$.
+\end{theorem}
+
+\begin{proof}
+Only the strict examples remain. Use one ordinary label per selected
+grid cell $(i,j)$. Choose its five coefficients by
+\begin{equation}\label{eq:grid}
+ (a,b,m,n,\nu/2)=c_{ij}(1,1,u_i,u_i,w_j).
+\end{equation}
+Split the two weights making up $\nu$ equally. Unspecified individual
+weights are one. The ideals are
+\[
+ s_i^*=1-\frac{2u_i}{(p+q)(1+u_i)},\qquad
+ t_j^*=1-\frac{2w_j}{q+2pw_j}.
+\]
+For $K\ge7$, use two rows and $K-3$ columns. Select the entire first
+row and the first four cells of the other. Repeat selected cells if
+needed. Take $c_{ij}=1$ and distinct values within each list $u,w$
+in $[1,\kappa]$. The unique ideal assignment has positive coordinates,
+$D_0=K$ and $J=K+1$. Hence $\rel_K=S_\infty<S_K$ by compactness.
+
+For the remaining budgets the following construction works for all
+$K\ge5$. Put $d=K-3$. Use the $K+1$ cells
+\[
+ (0,0),\ (1,0),\ (0,1),\ (0,2),\quad (1,j)\quad(1\le j\le d).
+\]
+Fill any remaining labels with copies of $(1,1)$. Choose
+$u_0=w_0=8,\ u_1=1/2,\ w_j=1/(j+2)$ for $j\ge1$. Let $c_{00}=1$,
+$c_{ij}=1/10$ when exactly one index vanishes and
+$c_{ij}=N=1000(d+4)^4$ otherwise. These positive weights can be
+rescaled together. We compare losses before rescaling.
+
+Send the lowest ideal on each axis to zero and keep the other levels.
+The assignment is strictly nearest since $r\ge6$ implies
+\[
+ s_0^*<1/4,\quad t_0^*<1/5,\quad s_1^*>2/3,\quad
+ t_j^*>3/5\quad(j\ge1).
+\]
+The total weights of the two low levels are
+$(6/5)9(p+q)$ and $(11/10)(q+16p)$. Thus this assignment costs
+$Z<(6/5)22/16+(11/10)20/25=2.53$ above $S_\infty$.
+
+Merging distinct levels $x,y$ of total masses $A,C$ costs at least
+\begin{equation}\label{eq:merge}
+ \frac{AC}{A+C}(x-y)^2,
+\end{equation}
+by minimizing over their common center \cite{ward}. Each low mass exceeds 17
+and each high mass is at least $N$. A low--high merge therefore costs
+more than $16(2/5)^2=2.56$. Consecutive high vertical levels differ by
+at least $1/[2(d+4)^2]$, by subtracting the fractions
+$1-2/[q(j+2)+2p]$. Merging two high levels costs at least
+$N/[8(d+4)^4]=125$.
+
+Reassign any relaxed competitor of cost at most $Z$ to nearest centers,
+resolving ties equally for equal ideals. It cannot merge any two levels.
+The axes need at least $2$ and $K-2$ centers. Hence $D_0\le K$ forces
+exactly these counts and a zero on both axes. By order, the lowest levels
+use zero. This uses all $Z$, forcing every other center to its ideal.
+No extra center was available before reassignment, and nearest assignments
+are now strict. Every relaxed optimum therefore uses $K+1$ distinct pairs.
+The full minimum is attained and is strictly larger.
+\end{proof}
+
+\subsection{Computing the gap when one pair must be shared}
+Call labels of the same type for this calculation if their complete
+two-variable loss functions in \eqref{eq:quad} are positive multiples of
+one another. A type here refers to a loss, distinct from a sampled
+signed cost.
+
+\begin{lemma}[Reduction by equality of pairs]\label{lem:force}
+Repeated copies of a loss type can be combined, summing their weights,
+in both optimization problems. After combination, if there are $m=K+1$
+types, the full optimum is the least of the $\binom m2$ relaxed optima
+obtained by forcing a specified pair of types to report the same vector.
+\end{lemma}
+\begin{proof}
+For each type choose the best \emph{whole pair} among those it already
+uses. Assign this pair to all copies. Neither the loss nor either count
+increases. Conversely any combined assignment expands to the original
+labels. When $m=K+1$ at least two types agree in every feasible full
+solution, and forcing agreement of any two guarantees $J\le K$.
+For a forced group replace each ideal coordinate by its weighted mean
+on that axis and keep the within-group sum of squares. For two types
+this constant is \eqref{eq:merge} on each axis. Now each group is a
+single observation, so solving the relaxed scalar problems preserves
+the required equalities.
+\end{proof}
+
+More generally, for $m>K$ minimize over partitions into exactly $K$
+nonempty groups with equality imposed inside each group. Every feasible
+partition with fewer groups admits such a refinement, since different
+groups may still use equal outputs. This gives a finite exact method.
+The number of partitions can be large.
+
+\paragraph{Eight units.}
+At $r=6,K=5$, use all six cells of a $2$ by $3$ grid in
+\eqref{eq:grid}, with $u=(8,1/2)$, $w=(8,1/2,1/8)$ and $c_{ij}=128$
+if $ij>0$, one otherwise. Then
+\begin{equation}\label{eq:example}
+ \rel_5=\frac{249879908539}{261468480},\qquad
+ S_5-\rel_5=\frac{3584007}{36261056}.
+\end{equation}
+The resulting relative difference is only about $0.01034\%$. This is
+a strict counterexample to equality at the smallest possible size.
+Appendix~\ref{sec:hand} proves the value without a search over partitions.
+Appendix~\ref{sec:threshold} addresses which weight ranges can give a
+gap across sizes. Comparing five and six symbols does not save a bit.
+Both alphabets use three bits.

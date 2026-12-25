@@ -1,0 +1,87 @@
+\section{Choosing weights at a fixed size}\label{sec:fixed}
+The uniform bound in Theorem~\ref{thm:sharp} is approached as size grows.
+Its fixed-size counterpart admits a different calculation.
+
+\begin{proposition}\label{prop:fixed}
+For fixed $r$ and $\kappa$, $\min_w\Gamma_K(w)$ is the same for every
+$K\ge3$, including infinity. At $r=\kappa=2$ the minimum is
+\[
+ \frac{119795+65\sqrt{154857}}{525696}\simeq0.276536 .
+\]
+No assignment using only the endpoints of the weight interval attains it.
+\end{proposition}
+\begin{proof}
+Average $w$ over permutations of the ordinary labels to obtain $\bar w$.
+For each budget separately $S_K$ is the infimum of linear functions of
+the weights, hence concave. Invariance gives $S_K(\bar w)\ge S_K(w)$.
+In the two-symbol case the axes are forced and the only optimization is
+over $z$ on eight populations left fixed by the permutations. Thus
+$S_2(\bar w)=S_2(w)$ and $\Gamma_K(\bar w)\le\Gamma_K(w)$. At symmetric
+weights the ideals are constant on each axis and $S_3=S_\infty$.
+The minima exist by continuity on the weight box.
+
+The last row in Table~\ref{tab:loss} and the eight remaining populations
+contribute equally under the two budgets being compared. Raising their
+weights to $\kappa$ increases that common contribution weakly, even after
+minimizing over $z$. Write $a,b,m,n\in[1,\kappa]$, $\nu\in[2,2\kappa]$
+for the remaining common group weights. Using \eqref{eq:ideal}, set
+\[
+ \begin{aligned}
+ U=S_2/r
+ &=B(a+2b+m+n+\nu+4\kappa)+X+Y-2(m+n+\nu)\\
+ &\quad+\frac{\kappa}{r}\left(10B-\frac4{2d_z+p}\right),\\
+ G=(S_2-S_\infty)/r
+ &=\frac{(X-m-n)^2}{X}+\frac{(Y-\nu)^2}{Y}.
+ \end{aligned}
+\]
+Here $U$ is positive affine and $G$ is convex by the quadratic-over-linear
+inequality. Minimize $F=G/U$, then recover $\Gamma_K=F/(1-F)$.
+For $r=\kappa=2$ try $(a,b,m,n)=(1,1,2,1)$. On this line
+\[
+ U=\frac{13\nu+3288}{156},\qquad
+ G=\frac{4\nu^2+198\nu+369}{24(2\nu+3)}.
+\]
+The derivative of $F$ has the sign of $2368\nu^2+6636\nu-54207$.
+Take $\nu_*=(15\sqrt{154857}-1659)/1184\in(7/2,4)$ and
+$\lambda=F(\nu_*)\in(0,1/4)$. At this point $G-\lambda U=0$ and its
+derivatives in the five coordinates are
+\[
+ \begin{array}{c|ccccc}
+ &a&b&m&n&\nu\\ \hline
+ &\frac{55}{48}-\frac{25}{12}\lambda
+ &\ge\frac{55}{32}-\frac{11}{2}\lambda
+ &-\frac5{48}-\frac{\lambda}{12}
+ &\frac{15}{32}-\frac{3\lambda}{4}&0 .
+ \end{array}
+\]
+The strict signs on the four faces and convexity prove global optimality
+and force these four faces at every minimum. The one-dimensional
+minimizer is unique. Substitution gives the stated value. Averaging any
+endpoint assignment would yield a half-integer $\nu$, contradicting
+the irrationality of $\nu_*$.
+\end{proof}
+
+\newpage
+\subsection{A single population with twice the weight}
+For $r=2$ give the single population $(3,3,3,4)$ twice the weight of
+each other population, so $\sum_P w_P=301$. Then $S$ is
+\[
+ 51/2+\sum_{i=1}^4(A_i d_i^2-4d_i)+13z^2/3-4z ,
+ \quad A=(26,20,20,14)/3,\quad d=(x_1,x_2,y_1,y_2).
+\]
+The optimum has $z=6/13$. On each axis enumerate five cases for its two
+reductions. Both can equal one, exactly one can be fixed at one in either
+order, they can share a free value, or they can be free separately. Every
+free block $G$ uses $2|G|/\sum_{i\in G} A_i$. Testing the 25 combinations
+by \eqref{eq:two} gives
+\[
+\begin{array}{c|cc|c}
+K &(x_1,x_2)&(y_1,y_2)&R_K\\\hline
+2 &(1,1)&(1,1)&2749/93912\\
+3 &(6/23,6/23)&(6/17,6/17)&32127/1748552\\
+4 &(6/23,6/23)&(3/10,3/7)&462057/25199720\\
+5\text{ or more}&(3/13,3/10)&(3/10,3/7)&20073/1095640
+\end{array}
+\]
+Thus the three-, four- and five-symbol risks can all be different for
+one fixed choice of weights.

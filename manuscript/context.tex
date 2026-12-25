@@ -1,0 +1,70 @@
+\clearpage
+\subsection*{Two comparisons with different denominators}
+Write $S_K$ for the minimum weighted sum of the two design variances,
+scaled by population size, when each anonymous record admits at most
+$K$ output pairs. Write $\rel_K$ for the minimum when the two scalar
+lists still have to fit the partial record, but the number of pairs on
+the complete record is unrestricted. The parameter $\kappa$ bounds the
+largest evaluation weight divided by the smallest on populations with
+a nonconstant event indicator.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.205\linewidth}p{.425\linewidth}@{}}
+\toprule
+Question & Relative loss & Result in this design\\
+\midrule
+Two bits reduced to one
+& $(S_2-S_4)/S_4$
+& At equal weights the loss is strictly above $2/13$ and tends to that limit (about $15.38\%$). The absolute increase averaged over active
+populations tends to zero.\\[5pt]
+Ignoring pairs at fixed~$K$
+& $(S_K-\rel_K)/\rel_K$
+& At $K=5$ the eight-unit example gives $0.01034\%$.
+The full and relaxed calculations use the same nominal budget.\\
+\bottomrule
+\end{tabular}
+\end{center}
+A pair constraint can first matter at five symbols. For five and six,
+respectively, the largest weight ratios guaranteeing equality at every
+size are about $2.27124$ and $2.19621$. Above the corresponding threshold,
+some designs have a strict gap at all sufficiently large sizes. With seven
+or more symbols, any ratio bound above one allows a gap once $r>K$. At $r\le K$ the pair
+count is automatically within budget. Using five or six symbols costs
+three bits in either case.
+
+The boundary at five has a simple explanation. When both
+scalar lists contain zero, they share a single output $(0,0)$. In a
+complete sample the compensating values for the two coordinates occur
+together. Two lists with two and three entries can therefore fit in five
+symbols on a partial sample, yet require six on a complete one.
+
+\subsection*{Relation to earlier work}
+\textit{Sampling and estimation.}
+Pathak~\cite{pathak} studied unbiased estimation under a fixed cost.
+Kremers~\cite[Theorems 2.1--2.2]{kremers} treated completeness and
+minimum variance in a sum-quota model with unobserved labels. Our type
+supports vary by label. The observer knows the labels, the recipient
+knows only the multiset before the message arrives, and the population
+can be exhausted before the quota is met. We derive the feasible reports
+under these assumptions. Cohen and Kaplan~\cite{cohen} also exploit
+partial information for unbiased estimation. Our additional restriction
+limits the number of reports available at each multiset.
+
+\textit{Coding and quantization.}
+The alphabet of a fixed table follows from the elementary shared-information
+case of zero-error coding~\cite{witsenhausen}. Function coding with decoder
+side information has a broader history~\cite{orlitsky}. Here the table is
+itself an optimization variable. Unbiased quantization in the sense of
+P\"otzelberger~\cite[Definition 1]{potzelberger} constrains the support of
+a distribution under a convex order. Our equalities concern expectations
+under each sampling law, and the alphabet can be reused across multisets.
+
+\textit{Least squares.}
+We use the classical efficiency bound in Section~\ref{sec:curve},
+standard scalar quantization and interval clustering~\cite{song,wang,wu},
+and the merge identity of Ward~\cite{ward}. Equality constraints on
+observations also arise in constrained clustering~\cite{ravi}.
+The inverse-square behavior of scalar quantizers is classical~\cite{gray}.
+Here the finite risk constants and the conditions for retaining a common
+message depend on the sampling equations.
