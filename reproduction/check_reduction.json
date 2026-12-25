@@ -1,0 +1,32 @@
+{
+  "2": {
+    "populations": 300,
+    "orders": 7200,
+    "below_or_at_quota": 50,
+    "full_possible": 292,
+    "full_certain": 180,
+    "free_coordinates": 5,
+    "alphabet_tests": 50,
+    "nonzero_polynomials": 24
+  },
+  "3": {
+    "populations": 1500,
+    "orders": 180000,
+    "below_or_at_quota": 528,
+    "full_possible": 1484,
+    "full_certain": 1188,
+    "free_coordinates": 7,
+    "alphabet_tests": 450,
+    "nonzero_polynomials": 32
+  },
+  "6": {
+    "populations": 187500,
+    "last_label_cases": 1500000,
+    "below_or_at_quota": 150924,
+    "full_possible": 187372,
+    "full_certain": 183276,
+    "free_coordinates": 13,
+    "nonzero_polynomials": 56,
+    "grid5_S_infty": "2421992976893/2547450048"
+  }
+}

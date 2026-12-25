@@ -1,0 +1,278 @@
+{
+  "r6": {
+    "relaxed": "7232854/1468005",
+    "slack": "1/10",
+    "merge_min": "64000125/11925793",
+    "escape_min": "398223/2600000",
+    "deviations": [
+      {
+        "axis": "t",
+        "tag": "02",
+        "source": 2,
+        "to": 1,
+        "lower_bound": "137/1750"
+      },
+      {
+        "axis": "t",
+        "tag": "01",
+        "source": 1,
+        "to": 2,
+        "lower_bound": "104/875"
+      },
+      {
+        "axis": "t",
+        "tag": "01",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "96/125"
+      },
+      {
+        "axis": "t",
+        "tag": "02",
+        "source": 2,
+        "to": 0,
+        "lower_bound": "898/875"
+      },
+      {
+        "axis": "s",
+        "tag": "10",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "899/500"
+      },
+      {
+        "axis": "t",
+        "tag": "00",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "14421/7000"
+      },
+      {
+        "axis": "t",
+        "tag": "10",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "14421/7000"
+      },
+      {
+        "axis": "s",
+        "tag": "00",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "803/250"
+      },
+      {
+        "axis": "s",
+        "tag": "01",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "803/250"
+      },
+      {
+        "axis": "s",
+        "tag": "02",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "803/250"
+      },
+      {
+        "axis": "t",
+        "tag": "00",
+        "source": 0,
+        "to": 2,
+        "lower_bound": "6032/875"
+      },
+      {
+        "axis": "t",
+        "tag": "10",
+        "source": 0,
+        "to": 2,
+        "lower_bound": "6032/875"
+      },
+      {
+        "axis": "t",
+        "tag": "12",
+        "source": 2,
+        "to": 1,
+        "lower_bound": "8768/875"
+      },
+      {
+        "axis": "t",
+        "tag": "11",
+        "source": 1,
+        "to": 2,
+        "lower_bound": "13312/875"
+      },
+      {
+        "axis": "t",
+        "tag": "11",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "12288/125"
+      },
+      {
+        "axis": "t",
+        "tag": "12",
+        "source": 2,
+        "to": 0,
+        "lower_bound": "114944/875"
+      },
+      {
+        "axis": "s",
+        "tag": "11",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "28768/125"
+      },
+      {
+        "axis": "s",
+        "tag": "12",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "28768/125"
+      }
+    ],
+    "min_other_deviation": "104/875",
+    "t_new": "4885/8504",
+    "true": "6525177173899/1298327110080",
+    "gap": "3584007/36261056"
+  },
+  "replication_limit": {
+    "relaxed": "40/51",
+    "slack": "9/80",
+    "merge_min": "29025/4964",
+    "escape_min": "1161/8000",
+    "deviations": [
+      {
+        "axis": "t",
+        "tag": "02",
+        "source": 2,
+        "to": 1,
+        "lower_bound": "9/100"
+      },
+      {
+        "axis": "t",
+        "tag": "01",
+        "source": 1,
+        "to": 2,
+        "lower_bound": "18/125"
+      },
+      {
+        "axis": "t",
+        "tag": "01",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "2491/5000"
+      },
+      {
+        "axis": "t",
+        "tag": "02",
+        "source": 2,
+        "to": 0,
+        "lower_bound": "6391/8000"
+      },
+      {
+        "axis": "s",
+        "tag": "10",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "832/625"
+      },
+      {
+        "axis": "t",
+        "tag": "00",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "28153/10000"
+      },
+      {
+        "axis": "t",
+        "tag": "10",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "28153/10000"
+      },
+      {
+        "axis": "s",
+        "tag": "00",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "3008/625"
+      },
+      {
+        "axis": "s",
+        "tag": "01",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "3008/625"
+      },
+      {
+        "axis": "s",
+        "tag": "02",
+        "source": 0,
+        "to": 1,
+        "lower_bound": "3008/625"
+      },
+      {
+        "axis": "t",
+        "tag": "00",
+        "source": 0,
+        "to": 2,
+        "lower_bound": "85393/10000"
+      },
+      {
+        "axis": "t",
+        "tag": "10",
+        "source": 0,
+        "to": 2,
+        "lower_bound": "85393/10000"
+      },
+      {
+        "axis": "t",
+        "tag": "12",
+        "source": 2,
+        "to": 1,
+        "lower_bound": "288/25"
+      },
+      {
+        "axis": "t",
+        "tag": "11",
+        "source": 1,
+        "to": 2,
+        "lower_bound": "2304/125"
+      },
+      {
+        "axis": "t",
+        "tag": "11",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "39856/625"
+      },
+      {
+        "axis": "t",
+        "tag": "12",
+        "source": 2,
+        "to": 0,
+        "lower_bound": "12782/125"
+      },
+      {
+        "axis": "s",
+        "tag": "11",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "106496/625"
+      },
+      {
+        "axis": "s",
+        "tag": "12",
+        "source": 1,
+        "to": 0,
+        "lower_bound": "106496/625"
+      }
+    ],
+    "min_other_deviation": "18/125",
+    "t_new": "520/1037",
+    "true": "27883/31110",
+    "gap": "1161/10370"
+  }
+}
